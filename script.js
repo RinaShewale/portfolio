@@ -1,13 +1,14 @@
 /**
  * ==========================================================================
- * PORTFOLIO CONFIGURATION — Edit all external URLs & contact details here
+ * PORTFOLIO CONFIGURATION — Your personal links & project URLs
  * ==========================================================================
  */
 const PORTFOLIO_CONFIG = {
-  email: 'rina.shewale@example.com',
-  githubUrl: 'https://github.com/your-github-username',
-  linkedinUrl: 'https://linkedin.com/in/your-linkedin-username',
-  // Set this to a real PDF path or external URL (e.g., './assets/Rina-Shewale-Resume.pdf')
+  fullName: 'Rina Satish Shewale',
+  email: 'rinashewale6@gmail.com',
+  githubUrl: 'https://github.com/RinaShewale',
+  linkedinUrl: 'https://www.linkedin.com/in/rina-shewale-652a64327',
+  // Set this to your PDF path when uploaded (e.g., './assets/Rina-Satish-Shewale-Resume.pdf')
   resumePdfUrl: '',
   projects: {
     snitch: {
@@ -21,8 +22,9 @@ const PORTFOLIO_CONFIG = {
         'Responsive interface engineered for desktop, tablet, and mobile viewports',
       ],
       technologies: ['HTML', 'CSS', 'JavaScript', 'React.js'],
-      githubUrl: 'https://github.com/your-github-username/snitch-ecommerce',
-      liveDemoUrl: 'https://your-snitch-demo-url.example.com',
+      // Update with your exact repository & live deployment URL when ready
+      githubUrl: 'https://github.com/RinaShewale?tab=repositories',
+      liveDemoUrl: '',
     },
     'ai-battle-arena': {
       title: 'AI Battle Arena',
@@ -35,8 +37,9 @@ const PORTFOLIO_CONFIG = {
         'API-driven frontend and backend architecture connecting UI to AI workflows',
       ],
       technologies: ['React.js', 'JavaScript', 'Node.js', 'REST APIs', 'Generative AI'],
-      githubUrl: 'https://github.com/your-github-username/ai-battle-arena',
-      liveDemoUrl: 'https://your-ai-battle-arena-demo.example.com',
+      // Update with your exact repository & live deployment URL when ready
+      githubUrl: 'https://github.com/RinaShewale?tab=repositories',
+      liveDemoUrl: '',
     },
   },
 };
@@ -78,8 +81,16 @@ function applyPortfolioConfig() {
 
   document.querySelectorAll('.js-project-demo').forEach((el) => {
     const id = el.dataset.project;
-    if (PORTFOLIO_CONFIG.projects[id]) {
-      el.href = PORTFOLIO_CONFIG.projects[id].liveDemoUrl;
+    const project = PORTFOLIO_CONFIG.projects[id];
+    if (!project) return;
+
+    if (project.liveDemoUrl) {
+      el.href = project.liveDemoUrl;
+    } else {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        showToast(`Add ${project.title} liveDemoUrl in script.js when deployed, or view code on GitHub.`);
+      });
     }
   });
 
@@ -92,11 +103,11 @@ function applyPortfolioConfig() {
   if (resumeLink) {
     if (PORTFOLIO_CONFIG.resumePdfUrl) {
       resumeLink.href = PORTFOLIO_CONFIG.resumePdfUrl;
-      resumeLink.setAttribute('download', 'Rina-Shewale-Resume.pdf');
+      resumeLink.setAttribute('download', 'Rina-Satish-Shewale-Resume.pdf');
     } else {
       resumeLink.addEventListener('click', (e) => {
         e.preventDefault();
-        showToast('Add your PDF path to PORTFOLIO_CONFIG.resumePdfUrl in script.js — or use Print Summary.');
+        showToast('Add your PDF path to PORTFOLIO_CONFIG.resumePdfUrl in script.js — or click Print Summary.');
       });
     }
   }
@@ -128,7 +139,6 @@ function initSmoothScroll() {
     }
   }
 
-  // Handle all anchor links smoothly
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener('click', (e) => {
       const targetId = anchor.getAttribute('href');
@@ -142,7 +152,6 @@ function initSmoothScroll() {
     });
   });
 
-  // Update scroll progress bar
   const progressBar = document.getElementById('scrollProgress');
   window.addEventListener(
     'scroll',
@@ -246,10 +255,6 @@ function initScrollAnimations() {
 
 /* ==========================================================================
    5. Interactive 3D Object Navigation Stage (Three.js)
-   - ID Card -> About Me
-   - Blue Folder -> Projects
-   - Smartphone -> Social Links & Resume
-   - Learning Cube -> Learning Journey
    ========================================================================== */
 function initThreeNavigationStage() {
   const canvas = document.getElementById('portfolio3dCanvas');
@@ -281,7 +286,6 @@ function initThreeNavigationStage() {
   renderer.setSize(width, height);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-  // Studio-style lighting for clean light theme
   const ambientLight = new THREE.AmbientLight(0xffffff, 0.85);
   scene.add(ambientLight);
 
@@ -298,7 +302,6 @@ function initThreeNavigationStage() {
 
   const interactiveItems = [];
 
-  // Helper: Create soft shadow disc under each object
   function createShadowDisc() {
     const geo = new THREE.CircleGeometry(0.62, 32);
     const mat = new THREE.MeshBasicMaterial({
@@ -435,7 +438,7 @@ function initThreeNavigationStage() {
   objectsGroup.add(phoneGroup);
   interactiveItems.push(phoneGroup);
 
-  // 4) Learning Cube / Prism (Learning Journey & Experience)
+  // 4) Learning Cube (Education & Learning Journey)
   const cubeGroup = new THREE.Group();
   const outerCube = new THREE.Mesh(
     new THREE.BoxGeometry(0.84, 0.84, 0.84),
@@ -460,7 +463,6 @@ function initThreeNavigationStage() {
   objectsGroup.add(cubeGroup);
   interactiveItems.push(cubeGroup);
 
-  // Raycasting & Mouse Parallax State
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2(-10, -10);
   let hoveredKey = null;
@@ -528,7 +530,6 @@ function initThreeNavigationStage() {
     }
   });
 
-  // Connect accessible dock buttons with 3D hover & navigation
   dockButtons.forEach((btn) => {
     btn.addEventListener('mouseenter', () => {
       const item = interactiveItems.find((obj) => obj.userData.key === btn.dataset.object);
@@ -546,7 +547,6 @@ function initThreeNavigationStage() {
     });
   });
 
-  // Scroll-triggered subtle rotation/depth transition
   window.addEventListener(
     'scroll',
     () => {
@@ -555,12 +555,10 @@ function initThreeNavigationStage() {
     { passive: true }
   );
 
-  // Responsive resize
   const handleResize = () => {
     const newW = container.clientWidth || 500;
     const newH = container.clientHeight || 360;
     camera.aspect = newW / newH;
-    // Slightly pull camera back on narrower viewports so all 4 objects stay framed
     camera.position.z = newW < 420 ? 7.6 : 6.4;
     camera.updateProjectionMatrix();
     renderer.setSize(newW, newH);
@@ -568,7 +566,6 @@ function initThreeNavigationStage() {
   handleResize();
   window.addEventListener('resize', handleResize);
 
-  // Animation loop
   const clock = new THREE.Clock();
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -603,7 +600,6 @@ function initThreeNavigationStage() {
       }
     });
 
-    // Subtle scroll reaction & smooth camera damping
     objectsGroup.rotation.x = scrollProgressY * 0.18;
     camera.position.x += (targetCamX - camera.position.x) * 0.06;
     camera.position.y += (targetCamY - scrollProgressY * 0.25 - camera.position.y) * 0.06;
@@ -702,7 +698,17 @@ function initProjectModal() {
     });
 
     modalGithub.href = data.githubUrl;
-    modalDemo.href = data.liveDemoUrl;
+
+    if (data.liveDemoUrl) {
+      modalDemo.href = data.liveDemoUrl;
+      modalDemo.onclick = null;
+    } else {
+      modalDemo.href = '#';
+      modalDemo.onclick = (e) => {
+        e.preventDefault();
+        showToast(`Add ${data.title} liveDemoUrl in script.js when deployed.`);
+      };
+    }
 
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
